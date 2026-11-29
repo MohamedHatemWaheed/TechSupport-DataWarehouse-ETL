@@ -356,11 +356,11 @@ Adds customer snapshot classification and the three-step change handling (fix na
 
 ### Lab 5: Incremental loading and reprocessing
 
-Introduces the batch definition, the watermark, the skip/fail/run decision, safe reprocessing by deleting a batch's old rows, and a master package that loops over pending batches. Files: [`docs/submissions/Lab05_Submission.docx`](docs/submissions/Lab05_Submission.docx), [`sql/Lab05_Queries.sql`](sql/Lab05_Queries.sql).
+Introduces the batch definition, the watermark, the skip/fail/run decision, safe reprocessing by deleting a batch's old rows, and a master package that loops over pending batches. Files: [`docs/submissions/Lab05_Submission.docx`](lab5/Lab05_Submission.docx), [`sql/Lab05_Queries.sql`](lab5/Lab05_Queries.sql).
 
 ### Lab 6: Logging and production readiness
 
-Adds the batch log, the OnError handler, command-line execution with `dtexec`, three failure-and-recovery tests, and a runbook. Files: [`docs/submissions/Lab06_Submission.docx`](docs/submissions/Lab06_Submission.docx), [`sql/Lab06_Queries.sql`](sql/Lab06_Queries.sql).
+Adds the batch log, the OnError handler, command-line execution with `dtexec`, three failure-and-recovery tests, and a runbook. Files: [`docs/submissions/Lab06_Submission.docx`](docs/submissions/Lab06_Submission.docx), [`sql/Lab06_Queries.sql`](Lab6/Lab06_Queries.sql).
 
 ---
 
@@ -434,10 +434,10 @@ The full evidence table, with run ids and before/after checks, is in [`docs/subm
 | Scheduling and operations guidelines | [`docs/design/Scheduling_and_Operations.md`](docs/design/Scheduling_and_Operations.md) |
 | SSIS parameters versus variables | [`docs/reference/SSIS_Reference_Parameters_vs_Variables.md`](docs/reference/SSIS_Reference_Parameters_vs_Variables.md) |
 | Lab 4 submission | [`docs/submissions/Lab04_Submission.docx`](docs/submissions/Lab04_Submission.docx) |
-| Lab 5 submission | [`docs/submissions/Lab05_Submission.docx`](docs/submissions/Lab05_Submission.docx) |
+| Lab 5 submission | [`docs/submissions/Lab05_Submission.docx`](lab5/Lab05_Submission.docx) |
 | Lab 6 submission (includes the runbook and the failure evidence table) | [`docs/submissions/Lab06_Submission.docx`](docs/submissions/Lab06_Submission.docx) |
-| Lab 5 SQL | [`sql/Lab05_Queries.sql`](sql/Lab05_Queries.sql) |
-| Lab 6 SQL | [`sql/Lab06_Queries.sql`](sql/Lab06_Queries.sql) |
+| Lab 5 SQL | [`sql/Lab05_Queries.sql`](lab5/Lab05_Queries.sql) |
+| Lab 6 SQL | [`sql/Lab06_Queries.sql`](Lab6/Lab06_Queries.sql) |
 
 ---
 
