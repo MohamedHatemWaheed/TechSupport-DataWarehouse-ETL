@@ -291,51 +291,6 @@ Because the watermark moves only after the last step, a failed batch is recovere
 
 ---
 
-## 9. Repository Structure
-
-> The tree below is the **recommended layout** for this repository. Rename or move items so the paths match what you commit; every link in this README uses these paths.
-
-```text
-.
-├── README.md
-├── docs/
-│   ├── design/
-│   │   ├── Business_Case_Study.md
-│   │   ├── Target_Model_and_Rules.md
-│   │   ├── Incremental_Loading_Design.md
-│   │   └── Scheduling_and_Operations.md
-│   ├── reference/
-│   │   └── SSIS_Reference_Parameters_vs_Variables.md
-│   └── submissions/
-│       ├── Lab04_Submission.docx
-│       ├── Lab05_Submission.docx
-│       └── Lab06_Submission.docx
-├── sql/
-│   ├── Lab05_Queries.sql
-│   └── Lab06_Queries.sql
-├── ssis/
-│   └── TechSupport_SSIS/              (the Visual Studio SSIS project)
-│       ├── Project.params
-│       ├── Lab03_Initial_Load.dtsx
-│       ├── Lab05_LoadBatch.dtsx
-│       ├── Lab05_Master.dtsx
-│       ├── Lab06_LoadBatch.dtsx
-│       └── Lab06_Master.dtsx
-└── data/                              (batch folders, if you choose to include sample data)
-```
-
-| Path | Purpose |
-|---|---|
-| `docs/design/` | Business case, target model, incremental design and operations guidelines |
-| `docs/reference/` | Notes explaining design decisions (parameters versus variables) |
-| `docs/submissions/` | The written deliverable for each lab, with an index and numbered sections |
-| `sql/` | Phase-organized SQL scripts with a comment above each query |
-| `ssis/` | The SSIS project: one set of packages per lab, kept separate |
-
-**Packages are separate per lab.** `Lab05_*` packages are untouched by Lab 6 work, which uses its own `Lab06_*` copies.
-
----
-
 ## 10. Project Implementation: Labs 1 to 6
 
 ### Lab 1: Flat files to SQL Server
