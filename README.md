@@ -26,14 +26,13 @@
 6. [ETL Pipeline and Data Integration Workflow](#6-etl-pipeline-and-data-integration-workflow)
 7. [Incremental Loading and Historical Data Management](#7-incremental-loading-and-historical-data-management)
 8. [Logging and Recovery](#8-logging-and-recovery)
-9. [Repository Structure](#9-repository-structure)
-10. [Project Implementation: Labs 1 to 6](#10-project-implementation-labs-1-to-6)
-11. [How to Run the Project](#11-how-to-run-the-project)
-12. [Validation, Testing, and Failure Recovery](#12-validation-testing-and-failure-recovery)
-13. [Documentation and Project Evidence](#13-documentation-and-project-evidence)
-14. [Limitations and Future Improvements](#14-limitations-and-future-improvements)
-15. [Skills Demonstrated](#15-skills-demonstrated)
-16. [Conclusion](#16-conclusion)
+9. [Project Implementation: Labs 1 to 6](#9-project-implementation-labs-1-to-6)
+10. [How to Run the Project](#10-how-to-run-the-project)
+11. [Validation, Testing, and Failure Recovery](#11-validation-testing-and-failure-recovery)
+12. [Documentation and Project Evidence](#12-documentation-and-project-evidence)
+13. [Limitations and Future Improvements](#13-limitations-and-future-improvements)
+14. [Skills Demonstrated](#14-skills-demonstrated)
+15. [Conclusion](#15-conclusion)
 
 ---
 
@@ -291,7 +290,7 @@ Because the watermark moves only after the last step, a failed batch is recovere
 
 ---
 
-## 10. Project Implementation: Labs 1 to 6
+## 9. Project Implementation: Labs 1 to 6
 
 ### Lab 1: Flat files to SQL Server
 
@@ -319,7 +318,7 @@ Adds the batch log, the OnError handler, command-line execution with `dtexec`, t
 
 ---
 
-## 11. How to Run the Project
+## 10. How to Run the Project
 
 ### Prerequisites
 
@@ -354,7 +353,7 @@ Adds the batch log, the OnError handler, command-line execution with `dtexec`, t
 
 ---
 
-## 12. Validation, Testing, and Failure Recovery
+## 11. Validation, Testing, and Failure Recovery
 
 ### Validation approach
 
@@ -379,24 +378,39 @@ The full evidence table, with run ids and before/after checks, is in [`docs/subm
 
 ---
 
-## 13. Documentation and Project Evidence
+## 12. Documentation and Project Evidence
+
+### Project Documentation
 
 | Document | Path |
 |---|---|
-| Business case | [`docs/design/Business_Case_Study.md`](docs/design/Business_Case_Study.md) |
-| Target model and rules | [`docs/design/Target_Model_and_Rules.md`](docs/design/Target_Model_and_Rules.md) |
-| Incremental loading design | [`docs/design/Incremental_Loading_Design.md`](docs/design/Incremental_Loading_Design.md) |
-| Scheduling and operations guidelines | [`docs/design/Scheduling_and_Operations.md`](docs/design/Scheduling_and_Operations.md) |
-| SSIS parameters versus variables | [`docs/reference/SSIS_Reference_Parameters_vs_Variables.md`](docs/reference/SSIS_Reference_Parameters_vs_Variables.md) |
-| Lab 4 submission | [`docs/submissions/Lab04_Submission.docx`](docs/submissions/Lab04_Submission.docx) |
-| Lab 5 submission | [`docs/submissions/Lab05_Submission.docx`](lab5/Lab05_Submission.docx) |
-| Lab 6 submission (includes the runbook and the failure evidence table) | [`docs/submissions/Lab06_Submission.docx`](docs/submissions/Lab06_Submission.docx) |
-| Lab 5 SQL | [`sql/Lab05_Queries.sql`](lab5/Lab05_Queries.sql) |
-| Lab 6 SQL | [`sql/Lab06_Queries.sql`](Lab6/Lab06_Queries.sql) |
+| Business Case Study | [`Business_Case_Study.md`](ProjectsRequirments/docs/01_Business_Case_Study.md) |
+| Target Model and Rules | [`Target_Model_and_Rules.md`](ProjectsRequirments/docs/04_Target_Model_and_Rules.md) |
+| Incremental Loading Design | [`Incremental_Loading_Design.md`](ProjectsRequirments/docs/05_Incremental_Loading_Design.md) |
+| Scheduling and Operations Guidelines | [`Scheduling_and_Operations.md`](ProjectsRequirments/docs/06_Scheduling_and_Operations.md) |
+
+### Architecture and Data Flow Diagrams
+
+| Diagram | Path |
+|---|---|
+| Batch Load Flow | [`batch_load_flow.mmd`](ProjectsRequirments/diagrams/batch_load_flow.mmd) |
+| Source-to-Destination Mapping | [`source_to_destination.mmd`](ProjectsRequirments/diagrams/source_to_destination.mmd) |
+| Target Star Schema | [`target_star_schema.mmd`](ProjectsRequirments/diagrams/target_star_schema.mmd) |
+| Source-to-Destination Diagram (PNG) | [`source_to_destination.png`](ProjectsRequirments/diagrams/source_to_destination.png) |
+
+### Lab Submissions and SQL Scripts
+
+| Document / Script | Path |
+|---|---|
+| Lab 4 Submission | [`Lab04_Submission.docx`](docs/submissions/Lab04_Submission.docx) |
+| Lab 5 Submission | [`Lab05_Submission.docx`](lab5/Lab05_Submission.docx) |
+| Lab 6 Submission (including the runbook and failure evidence table) | [`Lab06_Submission.docx`](docs/submissions/Lab06_Submission.docx) |
+| Lab 5 SQL Queries | [`Lab05_Queries.sql`](lab5/Lab05_Queries.sql) |
+| Lab 6 SQL Queries | [`Lab06_Queries.sql`](Lab6/Lab06_Queries.sql) |
 
 ---
 
-## 14. Limitations and Future Improvements
+## 13. Limitations and Future Improvements
 
 ### Limitations (what was not demonstrated)
 
@@ -416,7 +430,7 @@ The full evidence table, with run ids and before/after checks, is in [`docs/subm
 
 ---
 
-## 15. Skills Demonstrated
+## 14. Skills Demonstrated
 
 | Area | Demonstrated through |
 |---|---|
@@ -435,6 +449,6 @@ The full evidence table, with run ids and before/after checks, is in [`docs/subm
 
 ---
 
-## 16. Conclusion
+## 15. Conclusion
 
 This repository is a complete Data Integration Engineering exercise: a business problem, a dimensional model, a first load, change handling, ordered incremental batches, and the operational layer that makes the pipeline trustworthy: logging, failure capture and recovery. Each claim in this README is backed by a script, a package or a documented test, and the parts that were not tested are listed openly.
