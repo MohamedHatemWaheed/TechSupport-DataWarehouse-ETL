@@ -1,0 +1,2524 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/27/2026 11:53:05 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-QA4HVBT"
+  DTS:CreatorName="DESKTOP-QA4HVBT\DELL"
+  DTS:DTSID="{5727A358-FF34-4287-A81B-B83DDA587212}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Package1"
+  DTS:PackageType="5"
+  DTS:VersionBuild="12"
+  DTS:VersionGUID="{1541F51C-B2B6-4743-BA4B-C8392F5B4DCB}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{FF8961B8-61CB-4084-A79E-5EAC081D1FBA}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="Cutofs">
+      <DTS:VariableValue
+        DTS:DataType="7">7/1/2025</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{B3170227-3010-49C1-B34E-C95C472830B4}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="merge_to_merge">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Compute Lifecycle 1"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{eef15d6c-a2ff-47b6-9b51-ec6dfeafaa25}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Compute Lifecycle 1"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Compute Lifecycle 1\Aggregate per Ticket"
+              componentClassID="Microsoft.Aggregate"
+              contactInfo="Aggregate;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;3"
+              description="Aggregates data with functions such as Average, Sum, Count, Max, and Min. For example, group data to compute the sum of sales per product or the average visits per day."
+              name="Aggregate per Ticket"
+              version="3">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the approximate number of group by keys that the aggregation produces. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no KeyScale value is used."
+                  name="KeyScale"
+                  typeConverter="KeyScaleType">0</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the exact number of group by keys that the aggregation produces. If a KeyScale value is specified, the value in Keys takes precedence."
+                  name="Keys" />
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the approximate number of distinct values in a column that the aggregation counts distinctly. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no CountDistinctScale value is used."
+                  name="CountDistinctScale"
+                  typeConverter="KeyScaleType">0</property>
+                <property
+                  dataType="System.Null"
+                  description="Specifies the exact number of distinct values in a column that the aggregation counts distinctly. If a CountDistinctScale value is specified, the value in CountDistinctKeys takes precedence."
+                  name="CountDistinctKeys" />
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage by which memory can be extended during the aggregation. Valid values are between 1 and 100."
+                  name="AutoExtendFactor">25</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Compute Lifecycle 1\Aggregate per Ticket.Inputs[Aggregate Input 1]"
+                  name="Aggregate Input 1">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Aggregate per Ticket.Inputs[Aggregate Input 1].Columns[ticket_id]"
+                      cachedDataType="i4"
+                      cachedName="ticket_id"
+                      lineageId="Package\Compute Lifecycle 1\Src Events Before Cutoff.Outputs[OLE DB Source Output].Columns[ticket_id]" />
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Aggregate per Ticket.Inputs[Aggregate Input 1].Columns[resolved_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="resolved_at"
+                      lineageId="Package\Compute Lifecycle 1\Mark Events.Outputs[Derived Column Output].Columns[resolved_at]" />
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Aggregate per Ticket.Inputs[Aggregate Input 1].Columns[reopen_flag]"
+                      cachedDataType="i4"
+                      cachedName="reopen_flag"
+                      lineageId="Package\Compute Lifecycle 1\Mark Events.Outputs[Derived Column Output].Columns[reopen_flag]" />
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Aggregate per Ticket.Inputs[Aggregate Input 1].Columns[status_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="status_at"
+                      lineageId="Package\Compute Lifecycle 1\Src Events Before Cutoff.Outputs[OLE DB Source Output].Columns[status_at]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Compute Lifecycle 1\Aggregate per Ticket.Outputs[Aggregate Output 1]"
+                  name="Aggregate Output 1">
+                  <properties>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the approximate number of group by keys that the aggregation produces. Low indicates 500,000 key values, Medium indicates 5 million key values, and High indicates more than 25 million key values. Unspecified indicates no KeyScale value is used."
+                      name="KeyScale"
+                      typeConverter="KeyScaleType">0</property>
+                    <property
+                      dataType="System.Null"
+                      description="Specifies the exact number of group by keys that the aggregation produces. If a KeyScale value is specified, the value in Keys takes precedence."
+                      name="Keys" />
+                  </properties>
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Aggregate per Ticket.Outputs[Aggregate Output 1].Columns[ticket_id]"
+                      dataType="i4"
+                      lineageId="Package\Compute Lifecycle 1\Aggregate per Ticket.Outputs[Aggregate Output 1].Columns[ticket_id]"
+                      name="ticket_id">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\Compute Lifecycle 1\Src Events Before Cutoff.Outputs[OLE DB Source Output].Columns[ticket_id]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Aggregate per Ticket.Outputs[Aggregate Output 1].Columns[first_resolution_at]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Compute Lifecycle 1\Aggregate per Ticket.Outputs[Aggregate Output 1].Columns[first_resolution_at]"
+                      name="first_resolution_at">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\Compute Lifecycle 1\Mark Events.Outputs[Derived Column Output].Columns[resolved_at]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">6</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Aggregate per Ticket.Outputs[Aggregate Output 1].Columns[last_resolution_at]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Compute Lifecycle 1\Aggregate per Ticket.Outputs[Aggregate Output 1].Columns[last_resolution_at]"
+                      name="last_resolution_at">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\Compute Lifecycle 1\Mark Events.Outputs[Derived Column Output].Columns[resolved_at]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">7</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Aggregate per Ticket.Outputs[Aggregate Output 1].Columns[reopen_count]"
+                      dataType="i8"
+                      lineageId="Package\Compute Lifecycle 1\Aggregate per Ticket.Outputs[Aggregate Output 1].Columns[reopen_count]"
+                      name="reopen_count">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\Compute Lifecycle 1\Mark Events.Outputs[Derived Column Output].Columns[reopen_flag]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">4</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Aggregate per Ticket.Outputs[Aggregate Output 1].Columns[last_event_at]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Compute Lifecycle 1\Aggregate per Ticket.Outputs[Aggregate Output 1].Columns[last_event_at]"
+                      name="last_event_at">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the ID of the input column used in the aggregation."
+                          name="AggregationColumnId">#{Package\Compute Lifecycle 1\Src Events Before Cutoff.Outputs[OLE DB Source Output].Columns[status_at]}</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the type of aggregation."
+                          name="AggregationType"
+                          typeConverter="AggregationType">7</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Indicates whether the column requires special handling because it may contain oversized data or it requires precision beyond a float data type."
+                          name="IsBig">1</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the string comparison options."
+                          name="AggregationComparisonFlags">0</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Compute Lifecycle 1\Compute Lifecycle Columns"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Compute Lifecycle Columns"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Compute Lifecycle 1\Compute Lifecycle Columns.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Compute Lifecycle Columns.Inputs[Derived Column Input].Columns[first_resolution_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="first_resolution_at"
+                      lineageId="Package\Compute Lifecycle 1\Merge Join 1.Outputs[Merge Join Output].Columns[first_resolution_at]" />
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Compute Lifecycle Columns.Inputs[Derived Column Input].Columns[last_event_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="last_event_at"
+                      lineageId="Package\Compute Lifecycle 1\Merge Join 1.Outputs[Merge Join Output].Columns[last_event_at]" />
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Compute Lifecycle Columns.Inputs[Derived Column Input].Columns[status]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="status"
+                      lineageId="Package\Compute Lifecycle 1\Merge Join 1.Outputs[Merge Join Output].Columns[status]" />
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Compute Lifecycle Columns.Inputs[Derived Column Input].Columns[created_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="created_at"
+                      lineageId="Package\Compute Lifecycle 1\Merge Join 1.Outputs[Merge Join Output].Columns[created_at]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Compute Lifecycle 1\Compute Lifecycle Columns.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Compute Lifecycle 1\Compute Lifecycle Columns.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Compute Lifecycle Columns.Outputs[Derived Column Output].Columns[latest_status]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="20"
+                      lineageId="Package\Compute Lifecycle 1\Compute Lifecycle Columns.Outputs[Derived Column Output].Columns[latest_status]"
+                      name="latest_status"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_STR,20,1252)#{Package\Compute Lifecycle 1\Merge Join 1.Outputs[Merge Join Output].Columns[status]}</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_STR,20,1252)status</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Compute Lifecycle Columns.Outputs[Derived Column Output].Columns[is_resolved]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Compute Lifecycle 1\Compute Lifecycle Columns.Outputs[Derived Column Output].Columns[is_resolved]"
+                      name="is_resolved"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(#{Package\Compute Lifecycle 1\Merge Join 1.Outputs[Merge Join Output].Columns[status]} == "Resolved" || #{Package\Compute Lifecycle 1\Merge Join 1.Outputs[Merge Join Output].Columns[status]} == "Closed") ? (DT_BOOL)1 : (DT_BOOL)0</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(status == "Resolved" || status == "Closed") ? (DT_BOOL)1 : (DT_BOOL)0</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Compute Lifecycle Columns.Outputs[Derived Column Output].Columns[final_closed_at]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Compute Lifecycle 1\Compute Lifecycle Columns.Outputs[Derived Column Output].Columns[final_closed_at]"
+                      name="final_closed_at"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">#{Package\Compute Lifecycle 1\Merge Join 1.Outputs[Merge Join Output].Columns[status]} == "Closed" ? #{Package\Compute Lifecycle 1\Merge Join 1.Outputs[Merge Join Output].Columns[last_event_at]} : NULL(DT_DBTIMESTAMP2,0)</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">status == "Closed" ? last_event_at : NULL(DT_DBTIMESTAMP2,0)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Compute Lifecycle Columns.Outputs[Derived Column Output].Columns[resolution_minutes]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Compute Lifecycle 1\Compute Lifecycle Columns.Outputs[Derived Column Output].Columns[resolution_minutes]"
+                      name="resolution_minutes"
+                      precision="12"
+                      scale="2"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">[ISNULL](#{Package\Compute Lifecycle 1\Merge Join 1.Outputs[Merge Join Output].Columns[first_resolution_at]}) ? NULL(DT_NUMERIC,12,2) : (DT_NUMERIC,12,2)[DATEDIFF]("mi",#{Package\Compute Lifecycle 1\Merge Join 1.Outputs[Merge Join Output].Columns[created_at]},#{Package\Compute Lifecycle 1\Merge Join 1.Outputs[Merge Join Output].Columns[first_resolution_at]})</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">ISNULL(first_resolution_at) ? NULL(DT_NUMERIC,12,2) : (DT_NUMERIC,12,2)DATEDIFF("mi",created_at,first_resolution_at)</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Compute Lifecycle 1\Compute Lifecycle Columns.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Compute Lifecycle 1\Compute Lifecycle Columns.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Compute Lifecycle Columns.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Compute Lifecycle 1\Compute Lifecycle Columns.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Compute Lifecycle Columns.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Compute Lifecycle 1\Compute Lifecycle Columns.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Compute Lifecycle 1\Dest Lifecycle Stage"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Dest Lifecycle Stage"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[etl].[stg_TicketLifecycle]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Compute Lifecycle 1\Dest Lifecycle Stage.Connections[OleDbConnection]"
+                  connectionManagerID="{29A6FC36-FA5C-418D-9390-A1EEB0AC349C}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[cm_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Compute Lifecycle 1\Dest Lifecycle Stage.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Dest Lifecycle Stage.Inputs[OLE DB Destination Input].Columns[ticket_id]"
+                      cachedDataType="i4"
+                      cachedName="ticket_id"
+                      cachedSortKeyPosition="1"
+                      externalMetadataColumnId="Package\Compute Lifecycle 1\Dest Lifecycle Stage.Inputs[OLE DB Destination Input].ExternalColumns[ticket_id]"
+                      lineageId="Package\Compute Lifecycle 1\Merge Join 1.Outputs[Merge Join Output].Columns[ticket_id]" />
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Dest Lifecycle Stage.Inputs[OLE DB Destination Input].Columns[first_resolution_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="first_resolution_at"
+                      externalMetadataColumnId="Package\Compute Lifecycle 1\Dest Lifecycle Stage.Inputs[OLE DB Destination Input].ExternalColumns[first_resolution_at]"
+                      lineageId="Package\Compute Lifecycle 1\Merge Join 1.Outputs[Merge Join Output].Columns[first_resolution_at]" />
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Dest Lifecycle Stage.Inputs[OLE DB Destination Input].Columns[last_resolution_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="last_resolution_at"
+                      externalMetadataColumnId="Package\Compute Lifecycle 1\Dest Lifecycle Stage.Inputs[OLE DB Destination Input].ExternalColumns[last_resolution_at]"
+                      lineageId="Package\Compute Lifecycle 1\Merge Join 1.Outputs[Merge Join Output].Columns[last_resolution_at]" />
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Dest Lifecycle Stage.Inputs[OLE DB Destination Input].Columns[reopen_count]"
+                      cachedDataType="i8"
+                      cachedName="reopen_count"
+                      externalMetadataColumnId="Package\Compute Lifecycle 1\Dest Lifecycle Stage.Inputs[OLE DB Destination Input].ExternalColumns[reopen_count]"
+                      lineageId="Package\Compute Lifecycle 1\Merge Join 1.Outputs[Merge Join Output].Columns[reopen_count]" />
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Dest Lifecycle Stage.Inputs[OLE DB Destination Input].Columns[latest_status]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="latest_status"
+                      externalMetadataColumnId="Package\Compute Lifecycle 1\Dest Lifecycle Stage.Inputs[OLE DB Destination Input].ExternalColumns[latest_status]"
+                      lineageId="Package\Compute Lifecycle 1\Compute Lifecycle Columns.Outputs[Derived Column Output].Columns[latest_status]" />
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Dest Lifecycle Stage.Inputs[OLE DB Destination Input].Columns[is_resolved]"
+                      cachedDataType="bool"
+                      cachedName="is_resolved"
+                      externalMetadataColumnId="Package\Compute Lifecycle 1\Dest Lifecycle Stage.Inputs[OLE DB Destination Input].ExternalColumns[is_resolved]"
+                      lineageId="Package\Compute Lifecycle 1\Compute Lifecycle Columns.Outputs[Derived Column Output].Columns[is_resolved]" />
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Dest Lifecycle Stage.Inputs[OLE DB Destination Input].Columns[final_closed_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="final_closed_at"
+                      externalMetadataColumnId="Package\Compute Lifecycle 1\Dest Lifecycle Stage.Inputs[OLE DB Destination Input].ExternalColumns[final_closed_at]"
+                      lineageId="Package\Compute Lifecycle 1\Compute Lifecycle Columns.Outputs[Derived Column Output].Columns[final_closed_at]" />
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Dest Lifecycle Stage.Inputs[OLE DB Destination Input].Columns[resolution_minutes]"
+                      cachedDataType="numeric"
+                      cachedName="resolution_minutes"
+                      cachedPrecision="12"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\Compute Lifecycle 1\Dest Lifecycle Stage.Inputs[OLE DB Destination Input].ExternalColumns[resolution_minutes]"
+                      lineageId="Package\Compute Lifecycle 1\Compute Lifecycle Columns.Outputs[Derived Column Output].Columns[resolution_minutes]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Compute Lifecycle 1\Dest Lifecycle Stage.Inputs[OLE DB Destination Input].ExternalColumns[ticket_id]"
+                      dataType="i4"
+                      name="ticket_id" />
+                    <externalMetadataColumn
+                      refId="Package\Compute Lifecycle 1\Dest Lifecycle Stage.Inputs[OLE DB Destination Input].ExternalColumns[latest_status]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="latest_status" />
+                    <externalMetadataColumn
+                      refId="Package\Compute Lifecycle 1\Dest Lifecycle Stage.Inputs[OLE DB Destination Input].ExternalColumns[first_resolution_at]"
+                      dataType="dbTimeStamp2"
+                      name="first_resolution_at" />
+                    <externalMetadataColumn
+                      refId="Package\Compute Lifecycle 1\Dest Lifecycle Stage.Inputs[OLE DB Destination Input].ExternalColumns[last_resolution_at]"
+                      dataType="dbTimeStamp2"
+                      name="last_resolution_at" />
+                    <externalMetadataColumn
+                      refId="Package\Compute Lifecycle 1\Dest Lifecycle Stage.Inputs[OLE DB Destination Input].ExternalColumns[final_closed_at]"
+                      dataType="dbTimeStamp2"
+                      name="final_closed_at" />
+                    <externalMetadataColumn
+                      refId="Package\Compute Lifecycle 1\Dest Lifecycle Stage.Inputs[OLE DB Destination Input].ExternalColumns[resolution_minutes]"
+                      dataType="numeric"
+                      name="resolution_minutes"
+                      precision="12"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\Compute Lifecycle 1\Dest Lifecycle Stage.Inputs[OLE DB Destination Input].ExternalColumns[reopen_count]"
+                      dataType="i4"
+                      name="reopen_count" />
+                    <externalMetadataColumn
+                      refId="Package\Compute Lifecycle 1\Dest Lifecycle Stage.Inputs[OLE DB Destination Input].ExternalColumns[is_resolved]"
+                      dataType="bool"
+                      name="is_resolved" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Compute Lifecycle 1\Dest Lifecycle Stage.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Compute Lifecycle 1\Dest Lifecycle Stage.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Dest Lifecycle Stage.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Compute Lifecycle 1\Dest Lifecycle Stage.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Dest Lifecycle Stage.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Compute Lifecycle 1\Dest Lifecycle Stage.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Compute Lifecycle 1\Mark Events"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Mark Events"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Compute Lifecycle 1\Mark Events.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Mark Events.Inputs[Derived Column Input].Columns[status]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="status"
+                      lineageId="Package\Compute Lifecycle 1\Src Events Before Cutoff.Outputs[OLE DB Source Output].Columns[status]" />
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Mark Events.Inputs[Derived Column Input].Columns[status_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="status_at"
+                      lineageId="Package\Compute Lifecycle 1\Src Events Before Cutoff.Outputs[OLE DB Source Output].Columns[status_at]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Compute Lifecycle 1\Mark Events.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\Compute Lifecycle 1\Mark Events.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Mark Events.Outputs[Derived Column Output].Columns[resolved_at]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Compute Lifecycle 1\Mark Events.Outputs[Derived Column Output].Columns[resolved_at]"
+                      name="resolved_at"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">#{Package\Compute Lifecycle 1\Src Events Before Cutoff.Outputs[OLE DB Source Output].Columns[status]} == "Resolved" ? #{Package\Compute Lifecycle 1\Src Events Before Cutoff.Outputs[OLE DB Source Output].Columns[status_at]} : NULL(DT_DBTIMESTAMP2,0)</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">status == "Resolved" ? status_at : NULL(DT_DBTIMESTAMP2,0)</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Mark Events.Outputs[Derived Column Output].Columns[reopen_flag]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Compute Lifecycle 1\Mark Events.Outputs[Derived Column Output].Columns[reopen_flag]"
+                      name="reopen_flag"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">#{Package\Compute Lifecycle 1\Src Events Before Cutoff.Outputs[OLE DB Source Output].Columns[status]} == "Reopened" ? 1 : 0</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">status == "Reopened" ? 1 : 0</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Compute Lifecycle 1\Mark Events.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\Compute Lifecycle 1\Mark Events.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Mark Events.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Compute Lifecycle 1\Mark Events.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Mark Events.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Compute Lifecycle 1\Mark Events.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Compute Lifecycle 1\Merge Join"
+              componentClassID="Microsoft.MergeJoin"
+              contactInfo="Merge Join;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Combine two sorted data flows into one using the FULL, LEFT, or INNER join. We recommend this transformation when data flows can be sorted at their sources."
+              name="Merge Join"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of join to perform."
+                  name="JoinType"
+                  typeConverter="JoinType">2</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the number of columns in the ordering key."
+                  name="NumKeyColumns">2</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the null values are treated as equal values."
+                  name="TreatNullsAsEqual">true</property>
+                <property
+                  dataType="System.Int32"
+                  description="Indicates the requested maximum buffers per input before blocking."
+                  name="MaxBuffersPerInput">5</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Compute Lifecycle 1\Merge Join.Inputs[Merge Join Left Input]"
+                  hasSideEffects="true"
+                  name="Merge Join Left Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Merge Join.Inputs[Merge Join Left Input].Columns[ticket_id]"
+                      cachedDataType="i4"
+                      cachedName="ticket_id"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Compute Lifecycle 1\Sort Summary.Outputs[Sort Output].Columns[ticket_id]" />
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Merge Join.Inputs[Merge Join Left Input].Columns[last_event_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="last_event_at"
+                      cachedSortKeyPosition="2"
+                      lineageId="Package\Compute Lifecycle 1\Sort Summary.Outputs[Sort Output].Columns[last_event_at]" />
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Merge Join.Inputs[Merge Join Left Input].Columns[first_resolution_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="first_resolution_at"
+                      lineageId="Package\Compute Lifecycle 1\Sort Summary.Outputs[Sort Output].Columns[first_resolution_at]" />
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Merge Join.Inputs[Merge Join Left Input].Columns[last_resolution_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="last_resolution_at"
+                      lineageId="Package\Compute Lifecycle 1\Sort Summary.Outputs[Sort Output].Columns[last_resolution_at]" />
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Merge Join.Inputs[Merge Join Left Input].Columns[reopen_count]"
+                      cachedDataType="i8"
+                      cachedName="reopen_count"
+                      lineageId="Package\Compute Lifecycle 1\Sort Summary.Outputs[Sort Output].Columns[reopen_count]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Compute Lifecycle 1\Merge Join.Inputs[Merge Join Right Input]"
+                  hasSideEffects="true"
+                  name="Merge Join Right Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Merge Join.Inputs[Merge Join Right Input].Columns[ticket_id]"
+                      cachedDataType="i4"
+                      cachedName="ticket_id"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Compute Lifecycle 1\Sort Events.Outputs[Sort Output].Columns[ticket_id]" />
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Merge Join.Inputs[Merge Join Right Input].Columns[status_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="status_at"
+                      cachedSortKeyPosition="2"
+                      lineageId="Package\Compute Lifecycle 1\Sort Events.Outputs[Sort Output].Columns[status_at]" />
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Merge Join.Inputs[Merge Join Right Input].Columns[status]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="status"
+                      lineageId="Package\Compute Lifecycle 1\Sort Events.Outputs[Sort Output].Columns[status]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Compute Lifecycle 1\Merge Join.Outputs[Merge Join Output]"
+                  isSorted="true"
+                  name="Merge Join Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Merge Join.Outputs[Merge Join Output].Columns[ticket_id]"
+                      dataType="i4"
+                      lineageId="Package\Compute Lifecycle 1\Merge Join.Outputs[Merge Join Output].Columns[ticket_id]"
+                      name="ticket_id"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\Compute Lifecycle 1\Merge Join.Inputs[Merge Join Left Input].Columns[ticket_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Merge Join.Outputs[Merge Join Output].Columns[first_resolution_at]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Compute Lifecycle 1\Merge Join.Outputs[Merge Join Output].Columns[first_resolution_at]"
+                      name="first_resolution_at">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\Compute Lifecycle 1\Merge Join.Inputs[Merge Join Left Input].Columns[first_resolution_at]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Merge Join.Outputs[Merge Join Output].Columns[last_resolution_at]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Compute Lifecycle 1\Merge Join.Outputs[Merge Join Output].Columns[last_resolution_at]"
+                      name="last_resolution_at">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\Compute Lifecycle 1\Merge Join.Inputs[Merge Join Left Input].Columns[last_resolution_at]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Merge Join.Outputs[Merge Join Output].Columns[reopen_count]"
+                      dataType="i8"
+                      lineageId="Package\Compute Lifecycle 1\Merge Join.Outputs[Merge Join Output].Columns[reopen_count]"
+                      name="reopen_count">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\Compute Lifecycle 1\Merge Join.Inputs[Merge Join Left Input].Columns[reopen_count]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Merge Join.Outputs[Merge Join Output].Columns[last_event_at]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Compute Lifecycle 1\Merge Join.Outputs[Merge Join Output].Columns[last_event_at]"
+                      name="last_event_at"
+                      sortKeyPosition="2">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\Compute Lifecycle 1\Merge Join.Inputs[Merge Join Left Input].Columns[last_event_at]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Merge Join.Outputs[Merge Join Output].Columns[status]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\Compute Lifecycle 1\Merge Join.Outputs[Merge Join Output].Columns[status]"
+                      name="status">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\Compute Lifecycle 1\Merge Join.Inputs[Merge Join Right Input].Columns[status]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Compute Lifecycle 1\Merge Join 1"
+              componentClassID="Microsoft.MergeJoin"
+              contactInfo="Merge Join;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Combine two sorted data flows into one using the FULL, LEFT, or INNER join. We recommend this transformation when data flows can be sorted at their sources."
+              name="Merge Join 1"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of join to perform."
+                  name="JoinType"
+                  typeConverter="JoinType">2</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the number of columns in the ordering key."
+                  name="NumKeyColumns">1</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the null values are treated as equal values."
+                  name="TreatNullsAsEqual">true</property>
+                <property
+                  dataType="System.Int32"
+                  description="Indicates the requested maximum buffers per input before blocking."
+                  name="MaxBuffersPerInput">5</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Compute Lifecycle 1\Merge Join 1.Inputs[Merge Join Left Input]"
+                  hasSideEffects="true"
+                  name="Merge Join Left Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Merge Join 1.Inputs[Merge Join Left Input].Columns[ticket_id]"
+                      cachedDataType="i4"
+                      cachedName="ticket_id"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Compute Lifecycle 1\Merge Join.Outputs[Merge Join Output].Columns[ticket_id]" />
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Merge Join 1.Inputs[Merge Join Left Input].Columns[last_event_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="last_event_at"
+                      cachedSortKeyPosition="2"
+                      lineageId="Package\Compute Lifecycle 1\Merge Join.Outputs[Merge Join Output].Columns[last_event_at]" />
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Merge Join 1.Inputs[Merge Join Left Input].Columns[first_resolution_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="first_resolution_at"
+                      lineageId="Package\Compute Lifecycle 1\Merge Join.Outputs[Merge Join Output].Columns[first_resolution_at]" />
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Merge Join 1.Inputs[Merge Join Left Input].Columns[last_resolution_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="last_resolution_at"
+                      lineageId="Package\Compute Lifecycle 1\Merge Join.Outputs[Merge Join Output].Columns[last_resolution_at]" />
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Merge Join 1.Inputs[Merge Join Left Input].Columns[reopen_count]"
+                      cachedDataType="i8"
+                      cachedName="reopen_count"
+                      lineageId="Package\Compute Lifecycle 1\Merge Join.Outputs[Merge Join Output].Columns[reopen_count]" />
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Merge Join 1.Inputs[Merge Join Left Input].Columns[status]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="status"
+                      lineageId="Package\Compute Lifecycle 1\Merge Join.Outputs[Merge Join Output].Columns[status]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+                <input
+                  refId="Package\Compute Lifecycle 1\Merge Join 1.Inputs[Merge Join Right Input]"
+                  hasSideEffects="true"
+                  name="Merge Join Right Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Merge Join 1.Inputs[Merge Join Right Input].Columns[ticket_id]"
+                      cachedDataType="i4"
+                      cachedName="ticket_id"
+                      cachedSortKeyPosition="1"
+                      lineageId="Package\Compute Lifecycle 1\Sort Header.Outputs[Sort Output].Columns[ticket_id]" />
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Merge Join 1.Inputs[Merge Join Right Input].Columns[created_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="created_at"
+                      cachedSortKeyPosition="2"
+                      lineageId="Package\Compute Lifecycle 1\Sort Header.Outputs[Sort Output].Columns[created_at]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Compute Lifecycle 1\Merge Join 1.Outputs[Merge Join Output]"
+                  isSorted="true"
+                  name="Merge Join Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Merge Join 1.Outputs[Merge Join Output].Columns[created_at]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Compute Lifecycle 1\Merge Join 1.Outputs[Merge Join Output].Columns[created_at]"
+                      name="created_at">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\Compute Lifecycle 1\Merge Join 1.Inputs[Merge Join Right Input].Columns[created_at]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Merge Join 1.Outputs[Merge Join Output].Columns[ticket_id]"
+                      dataType="i4"
+                      lineageId="Package\Compute Lifecycle 1\Merge Join 1.Outputs[Merge Join Output].Columns[ticket_id]"
+                      name="ticket_id"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\Compute Lifecycle 1\Merge Join 1.Inputs[Merge Join Left Input].Columns[ticket_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Merge Join 1.Outputs[Merge Join Output].Columns[first_resolution_at]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Compute Lifecycle 1\Merge Join 1.Outputs[Merge Join Output].Columns[first_resolution_at]"
+                      name="first_resolution_at">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\Compute Lifecycle 1\Merge Join 1.Inputs[Merge Join Left Input].Columns[first_resolution_at]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Merge Join 1.Outputs[Merge Join Output].Columns[last_resolution_at]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Compute Lifecycle 1\Merge Join 1.Outputs[Merge Join Output].Columns[last_resolution_at]"
+                      name="last_resolution_at">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\Compute Lifecycle 1\Merge Join 1.Inputs[Merge Join Left Input].Columns[last_resolution_at]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Merge Join 1.Outputs[Merge Join Output].Columns[reopen_count]"
+                      dataType="i8"
+                      lineageId="Package\Compute Lifecycle 1\Merge Join 1.Outputs[Merge Join Output].Columns[reopen_count]"
+                      name="reopen_count">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\Compute Lifecycle 1\Merge Join 1.Inputs[Merge Join Left Input].Columns[reopen_count]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Merge Join 1.Outputs[Merge Join Output].Columns[last_event_at]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Compute Lifecycle 1\Merge Join 1.Outputs[Merge Join Output].Columns[last_event_at]"
+                      name="last_event_at">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\Compute Lifecycle 1\Merge Join 1.Inputs[Merge Join Left Input].Columns[last_event_at]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Merge Join 1.Outputs[Merge Join Output].Columns[status]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\Compute Lifecycle 1\Merge Join 1.Outputs[Merge Join Output].Columns[status]"
+                      name="status">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="The input column associated with this output column"
+                          name="InputColumnID">#{Package\Compute Lifecycle 1\Merge Join 1.Inputs[Merge Join Left Input].Columns[status]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Compute Lifecycle 1\Row Count"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+              name="Row Count">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::merge_to_merge</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Compute Lifecycle 1\Row Count.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Compute Lifecycle 1\Row Count.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\Compute Lifecycle 1\Row Count.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Compute Lifecycle 1\Sort Events"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Sort;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Sorts input data in ascending or descending order when it cannot be sorted at its source. For example, sort sales data by 'customer id' before it is written to a flat file and delivered to another department. Note: We do not recommend this transformation for large data flows."
+              name="Sort Events"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the Sort transformation removes rows with duplicate sort values."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the maximum number of threads to use for sorting."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Compute Lifecycle 1\Sort Events.Inputs[Sort Input]"
+                  name="Sort Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Sort Events.Inputs[Sort Input].Columns[ticket_id]"
+                      cachedDataType="i4"
+                      cachedName="ticket_id"
+                      lineageId="Package\Compute Lifecycle 1\Src Events Raw.Outputs[OLE DB Source Output].Columns[ticket_id]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Sort Events.Inputs[Sort Input].Columns[status]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="status"
+                      lineageId="Package\Compute Lifecycle 1\Src Events Raw.Outputs[OLE DB Source Output].Columns[status]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Sort Events.Inputs[Sort Input].Columns[status_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="status_at"
+                      lineageId="Package\Compute Lifecycle 1\Src Events Raw.Outputs[OLE DB Source Output].Columns[status_at]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">2</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Compute Lifecycle 1\Sort Events.Outputs[Sort Output]"
+                  isSorted="true"
+                  name="Sort Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Sort Events.Outputs[Sort Output].Columns[ticket_id]"
+                      dataType="i4"
+                      lineageId="Package\Compute Lifecycle 1\Sort Events.Outputs[Sort Output].Columns[ticket_id]"
+                      name="ticket_id"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Compute Lifecycle 1\Src Events Raw.Outputs[OLE DB Source Output].Columns[ticket_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Sort Events.Outputs[Sort Output].Columns[status]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\Compute Lifecycle 1\Sort Events.Outputs[Sort Output].Columns[status]"
+                      name="status">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Compute Lifecycle 1\Src Events Raw.Outputs[OLE DB Source Output].Columns[status]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Sort Events.Outputs[Sort Output].Columns[status_at]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Compute Lifecycle 1\Sort Events.Outputs[Sort Output].Columns[status_at]"
+                      name="status_at"
+                      sortKeyPosition="2">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Compute Lifecycle 1\Src Events Raw.Outputs[OLE DB Source Output].Columns[status_at]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Compute Lifecycle 1\Sort Header"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Sort;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Sorts input data in ascending or descending order when it cannot be sorted at its source. For example, sort sales data by 'customer id' before it is written to a flat file and delivered to another department. Note: We do not recommend this transformation for large data flows."
+              name="Sort Header"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the Sort transformation removes rows with duplicate sort values."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the maximum number of threads to use for sorting."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Compute Lifecycle 1\Sort Header.Inputs[Sort Input]"
+                  name="Sort Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Sort Header.Inputs[Sort Input].Columns[ticket_id]"
+                      cachedDataType="i4"
+                      cachedName="ticket_id"
+                      lineageId="Package\Compute Lifecycle 1\Src Ticket Header.Outputs[OLE DB Source Output].Columns[ticket_id]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Sort Header.Inputs[Sort Input].Columns[created_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="created_at"
+                      lineageId="Package\Compute Lifecycle 1\Src Ticket Header.Outputs[OLE DB Source Output].Columns[created_at]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">2</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Compute Lifecycle 1\Sort Header.Outputs[Sort Output]"
+                  isSorted="true"
+                  name="Sort Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Sort Header.Outputs[Sort Output].Columns[ticket_id]"
+                      dataType="i4"
+                      lineageId="Package\Compute Lifecycle 1\Sort Header.Outputs[Sort Output].Columns[ticket_id]"
+                      name="ticket_id"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Compute Lifecycle 1\Src Ticket Header.Outputs[OLE DB Source Output].Columns[ticket_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Sort Header.Outputs[Sort Output].Columns[created_at]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Compute Lifecycle 1\Sort Header.Outputs[Sort Output].Columns[created_at]"
+                      name="created_at"
+                      sortKeyPosition="2">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Compute Lifecycle 1\Src Ticket Header.Outputs[OLE DB Source Output].Columns[created_at]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Compute Lifecycle 1\Sort Summary"
+              componentClassID="Microsoft.Sort"
+              contactInfo="Sort;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Sorts input data in ascending or descending order when it cannot be sorted at its source. For example, sort sales data by 'customer id' before it is written to a flat file and delivered to another department. Note: We do not recommend this transformation for large data flows."
+              name="Sort Summary"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the Sort transformation removes rows with duplicate sort values."
+                  name="EliminateDuplicates">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the maximum number of threads to use for sorting."
+                  expressionType="Notify"
+                  name="MaximumThreads">-1</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Compute Lifecycle 1\Sort Summary.Inputs[Sort Input]"
+                  name="Sort Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Sort Summary.Inputs[Sort Input].Columns[ticket_id]"
+                      cachedDataType="i4"
+                      cachedName="ticket_id"
+                      lineageId="Package\Compute Lifecycle 1\Aggregate per Ticket.Outputs[Aggregate Output 1].Columns[ticket_id]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">1</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Sort Summary.Inputs[Sort Input].Columns[first_resolution_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="first_resolution_at"
+                      lineageId="Package\Compute Lifecycle 1\Aggregate per Ticket.Outputs[Aggregate Output 1].Columns[first_resolution_at]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Sort Summary.Inputs[Sort Input].Columns[last_resolution_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="last_resolution_at"
+                      lineageId="Package\Compute Lifecycle 1\Aggregate per Ticket.Outputs[Aggregate Output 1].Columns[last_resolution_at]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Sort Summary.Inputs[Sort Input].Columns[reopen_count]"
+                      cachedDataType="i8"
+                      cachedName="reopen_count"
+                      lineageId="Package\Compute Lifecycle 1\Aggregate per Ticket.Outputs[Aggregate Output 1].Columns[reopen_count]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">0</property>
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\Compute Lifecycle 1\Sort Summary.Inputs[Sort Input].Columns[last_event_at]"
+                      cachedDataType="dbTimeStamp2"
+                      cachedName="last_event_at"
+                      lineageId="Package\Compute Lifecycle 1\Aggregate per Ticket.Outputs[Aggregate Output 1].Columns[last_event_at]">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the comparison options for character data."
+                          name="NewComparisonFlags">0</property>
+                        <property
+                          dataType="System.Int32"
+                          description="Specifies the sort order of the column."
+                          name="NewSortKeyPosition">2</property>
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Compute Lifecycle 1\Sort Summary.Outputs[Sort Output]"
+                  isSorted="true"
+                  name="Sort Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Sort Summary.Outputs[Sort Output].Columns[ticket_id]"
+                      dataType="i4"
+                      lineageId="Package\Compute Lifecycle 1\Sort Summary.Outputs[Sort Output].Columns[ticket_id]"
+                      name="ticket_id"
+                      sortKeyPosition="1">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Compute Lifecycle 1\Aggregate per Ticket.Outputs[Aggregate Output 1].Columns[ticket_id]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Sort Summary.Outputs[Sort Output].Columns[first_resolution_at]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Compute Lifecycle 1\Sort Summary.Outputs[Sort Output].Columns[first_resolution_at]"
+                      name="first_resolution_at">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Compute Lifecycle 1\Aggregate per Ticket.Outputs[Aggregate Output 1].Columns[first_resolution_at]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Sort Summary.Outputs[Sort Output].Columns[last_resolution_at]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Compute Lifecycle 1\Sort Summary.Outputs[Sort Output].Columns[last_resolution_at]"
+                      name="last_resolution_at">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Compute Lifecycle 1\Aggregate per Ticket.Outputs[Aggregate Output 1].Columns[last_resolution_at]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Sort Summary.Outputs[Sort Output].Columns[reopen_count]"
+                      dataType="i8"
+                      lineageId="Package\Compute Lifecycle 1\Sort Summary.Outputs[Sort Output].Columns[reopen_count]"
+                      name="reopen_count">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Compute Lifecycle 1\Aggregate per Ticket.Outputs[Aggregate Output 1].Columns[reopen_count]}</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Sort Summary.Outputs[Sort Output].Columns[last_event_at]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Compute Lifecycle 1\Sort Summary.Outputs[Sort Output].Columns[last_event_at]"
+                      name="last_event_at"
+                      sortKeyPosition="2">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the lineage identifier of the input column that is associated with this output column."
+                          name="SortColumnId">#{Package\Compute Lifecycle 1\Aggregate per Ticket.Outputs[Aggregate Output 1].Columns[last_event_at]}</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Compute Lifecycle 1\Src Events Before Cutoff"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Src Events Before Cutoff"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT ticket_id, status, status_at
+FROM fact.FactTicketStatusEvent
+WHERE status_at &lt; CONVERT(datetime2(0), ?, 120)</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping">"Parameter0:Input",{FF8961B8-61CB-4084-A79E-5EAC081D1FBA};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Compute Lifecycle 1\Src Events Before Cutoff.Connections[OleDbConnection]"
+                  connectionManagerID="{29A6FC36-FA5C-418D-9390-A1EEB0AC349C}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[cm_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Compute Lifecycle 1\Src Events Before Cutoff.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Src Events Before Cutoff.Outputs[OLE DB Source Output].Columns[ticket_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Compute Lifecycle 1\Src Events Before Cutoff.Outputs[OLE DB Source Output].ExternalColumns[ticket_id]"
+                      lineageId="Package\Compute Lifecycle 1\Src Events Before Cutoff.Outputs[OLE DB Source Output].Columns[ticket_id]"
+                      name="ticket_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Src Events Before Cutoff.Outputs[OLE DB Source Output].Columns[status]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Compute Lifecycle 1\Src Events Before Cutoff.Outputs[OLE DB Source Output].ExternalColumns[status]"
+                      length="20"
+                      lineageId="Package\Compute Lifecycle 1\Src Events Before Cutoff.Outputs[OLE DB Source Output].Columns[status]"
+                      name="status"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Src Events Before Cutoff.Outputs[OLE DB Source Output].Columns[status_at]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Compute Lifecycle 1\Src Events Before Cutoff.Outputs[OLE DB Source Output].ExternalColumns[status_at]"
+                      lineageId="Package\Compute Lifecycle 1\Src Events Before Cutoff.Outputs[OLE DB Source Output].Columns[status_at]"
+                      name="status_at"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Compute Lifecycle 1\Src Events Before Cutoff.Outputs[OLE DB Source Output].ExternalColumns[ticket_id]"
+                      dataType="i4"
+                      name="ticket_id" />
+                    <externalMetadataColumn
+                      refId="Package\Compute Lifecycle 1\Src Events Before Cutoff.Outputs[OLE DB Source Output].ExternalColumns[status]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="status" />
+                    <externalMetadataColumn
+                      refId="Package\Compute Lifecycle 1\Src Events Before Cutoff.Outputs[OLE DB Source Output].ExternalColumns[status_at]"
+                      dataType="dbTimeStamp2"
+                      name="status_at" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Compute Lifecycle 1\Src Events Before Cutoff.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Src Events Before Cutoff.Outputs[OLE DB Source Error Output].Columns[ticket_id]"
+                      dataType="i4"
+                      lineageId="Package\Compute Lifecycle 1\Src Events Before Cutoff.Outputs[OLE DB Source Error Output].Columns[ticket_id]"
+                      name="ticket_id" />
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Src Events Before Cutoff.Outputs[OLE DB Source Error Output].Columns[status]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\Compute Lifecycle 1\Src Events Before Cutoff.Outputs[OLE DB Source Error Output].Columns[status]"
+                      name="status" />
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Src Events Before Cutoff.Outputs[OLE DB Source Error Output].Columns[status_at]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Compute Lifecycle 1\Src Events Before Cutoff.Outputs[OLE DB Source Error Output].Columns[status_at]"
+                      name="status_at" />
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Src Events Before Cutoff.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Compute Lifecycle 1\Src Events Before Cutoff.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Src Events Before Cutoff.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Compute Lifecycle 1\Src Events Before Cutoff.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Compute Lifecycle 1\Src Events Raw"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Src Events Raw"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT ticket_id, status, status_at
+FROM fact.FactTicketStatusEvent
+WHERE status_at &lt; CONVERT(datetime2(0), ?, 120)</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping">"Parameter0:Input",{FF8961B8-61CB-4084-A79E-5EAC081D1FBA};</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Compute Lifecycle 1\Src Events Raw.Connections[OleDbConnection]"
+                  connectionManagerID="{29A6FC36-FA5C-418D-9390-A1EEB0AC349C}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[cm_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Compute Lifecycle 1\Src Events Raw.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Src Events Raw.Outputs[OLE DB Source Output].Columns[ticket_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Compute Lifecycle 1\Src Events Raw.Outputs[OLE DB Source Output].ExternalColumns[ticket_id]"
+                      lineageId="Package\Compute Lifecycle 1\Src Events Raw.Outputs[OLE DB Source Output].Columns[ticket_id]"
+                      name="ticket_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Src Events Raw.Outputs[OLE DB Source Output].Columns[status]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Compute Lifecycle 1\Src Events Raw.Outputs[OLE DB Source Output].ExternalColumns[status]"
+                      length="20"
+                      lineageId="Package\Compute Lifecycle 1\Src Events Raw.Outputs[OLE DB Source Output].Columns[status]"
+                      name="status"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Src Events Raw.Outputs[OLE DB Source Output].Columns[status_at]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Compute Lifecycle 1\Src Events Raw.Outputs[OLE DB Source Output].ExternalColumns[status_at]"
+                      lineageId="Package\Compute Lifecycle 1\Src Events Raw.Outputs[OLE DB Source Output].Columns[status_at]"
+                      name="status_at"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Compute Lifecycle 1\Src Events Raw.Outputs[OLE DB Source Output].ExternalColumns[ticket_id]"
+                      dataType="i4"
+                      name="ticket_id" />
+                    <externalMetadataColumn
+                      refId="Package\Compute Lifecycle 1\Src Events Raw.Outputs[OLE DB Source Output].ExternalColumns[status]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      name="status" />
+                    <externalMetadataColumn
+                      refId="Package\Compute Lifecycle 1\Src Events Raw.Outputs[OLE DB Source Output].ExternalColumns[status_at]"
+                      dataType="dbTimeStamp2"
+                      name="status_at" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Compute Lifecycle 1\Src Events Raw.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Src Events Raw.Outputs[OLE DB Source Error Output].Columns[ticket_id]"
+                      dataType="i4"
+                      lineageId="Package\Compute Lifecycle 1\Src Events Raw.Outputs[OLE DB Source Error Output].Columns[ticket_id]"
+                      name="ticket_id" />
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Src Events Raw.Outputs[OLE DB Source Error Output].Columns[status]"
+                      codePage="1252"
+                      dataType="str"
+                      length="20"
+                      lineageId="Package\Compute Lifecycle 1\Src Events Raw.Outputs[OLE DB Source Error Output].Columns[status]"
+                      name="status" />
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Src Events Raw.Outputs[OLE DB Source Error Output].Columns[status_at]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Compute Lifecycle 1\Src Events Raw.Outputs[OLE DB Source Error Output].Columns[status_at]"
+                      name="status_at" />
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Src Events Raw.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Compute Lifecycle 1\Src Events Raw.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Src Events Raw.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Compute Lifecycle 1\Src Events Raw.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Compute Lifecycle 1\Src Ticket Header"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="OLE DB Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;7"
+              description="OLE DB Source"
+              name="Src Ticket Header"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT ticket_id, created_at FROM fact.FactTicket ORDER BY ticket_id</property>
+                <property
+                  dataType="System.String"
+                  description="The variable that contains the SQL command to be executed."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="The mappings between the parameters in the SQL command and variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Compute Lifecycle 1\Src Ticket Header.Connections[OleDbConnection]"
+                  connectionManagerID="{29A6FC36-FA5C-418D-9390-A1EEB0AC349C}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[cm_DW]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Compute Lifecycle 1\Src Ticket Header.Outputs[OLE DB Source Output]"
+                  name="OLE DB Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Src Ticket Header.Outputs[OLE DB Source Output].Columns[ticket_id]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Compute Lifecycle 1\Src Ticket Header.Outputs[OLE DB Source Output].ExternalColumns[ticket_id]"
+                      lineageId="Package\Compute Lifecycle 1\Src Ticket Header.Outputs[OLE DB Source Output].Columns[ticket_id]"
+                      name="ticket_id"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Src Ticket Header.Outputs[OLE DB Source Output].Columns[created_at]"
+                      dataType="dbTimeStamp2"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Compute Lifecycle 1\Src Ticket Header.Outputs[OLE DB Source Output].ExternalColumns[created_at]"
+                      lineageId="Package\Compute Lifecycle 1\Src Ticket Header.Outputs[OLE DB Source Output].Columns[created_at]"
+                      name="created_at"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Compute Lifecycle 1\Src Ticket Header.Outputs[OLE DB Source Output].ExternalColumns[ticket_id]"
+                      dataType="i4"
+                      name="ticket_id" />
+                    <externalMetadataColumn
+                      refId="Package\Compute Lifecycle 1\Src Ticket Header.Outputs[OLE DB Source Output].ExternalColumns[created_at]"
+                      dataType="dbTimeStamp2"
+                      name="created_at" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Compute Lifecycle 1\Src Ticket Header.Outputs[OLE DB Source Error Output]"
+                  isErrorOut="true"
+                  name="OLE DB Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Src Ticket Header.Outputs[OLE DB Source Error Output].Columns[ticket_id]"
+                      dataType="i4"
+                      lineageId="Package\Compute Lifecycle 1\Src Ticket Header.Outputs[OLE DB Source Error Output].Columns[ticket_id]"
+                      name="ticket_id" />
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Src Ticket Header.Outputs[OLE DB Source Error Output].Columns[created_at]"
+                      dataType="dbTimeStamp2"
+                      lineageId="Package\Compute Lifecycle 1\Src Ticket Header.Outputs[OLE DB Source Error Output].Columns[created_at]"
+                      name="created_at" />
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Src Ticket Header.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Compute Lifecycle 1\Src Ticket Header.Outputs[OLE DB Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Compute Lifecycle 1\Src Ticket Header.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Compute Lifecycle 1\Src Ticket Header.Outputs[OLE DB Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Compute Lifecycle 1.Paths[Aggregate Output 1]"
+              endId="Package\Compute Lifecycle 1\Sort Summary.Inputs[Sort Input]"
+              name="Aggregate Output 1"
+              startId="Package\Compute Lifecycle 1\Aggregate per Ticket.Outputs[Aggregate Output 1]" />
+            <path
+              refId="Package\Compute Lifecycle 1.Paths[Derived Column Output]"
+              endId="Package\Compute Lifecycle 1\Aggregate per Ticket.Inputs[Aggregate Input 1]"
+              name="Derived Column Output"
+              startId="Package\Compute Lifecycle 1\Mark Events.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Compute Lifecycle 1.Paths[Derived Column Output1]"
+              endId="Package\Compute Lifecycle 1\Dest Lifecycle Stage.Inputs[OLE DB Destination Input]"
+              name="Derived Column Output"
+              startId="Package\Compute Lifecycle 1\Compute Lifecycle Columns.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\Compute Lifecycle 1.Paths[Merge Join Output]"
+              endId="Package\Compute Lifecycle 1\Row Count.Inputs[Row Count Input 1]"
+              name="Merge Join Output"
+              startId="Package\Compute Lifecycle 1\Merge Join.Outputs[Merge Join Output]" />
+            <path
+              refId="Package\Compute Lifecycle 1.Paths[Merge Join Output1]"
+              endId="Package\Compute Lifecycle 1\Compute Lifecycle Columns.Inputs[Derived Column Input]"
+              name="Merge Join Output"
+              startId="Package\Compute Lifecycle 1\Merge Join 1.Outputs[Merge Join Output]" />
+            <path
+              refId="Package\Compute Lifecycle 1.Paths[OLE DB Source Output]"
+              endId="Package\Compute Lifecycle 1\Sort Events.Inputs[Sort Input]"
+              name="OLE DB Source Output"
+              startId="Package\Compute Lifecycle 1\Src Events Raw.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\Compute Lifecycle 1.Paths[OLE DB Source Output1]"
+              endId="Package\Compute Lifecycle 1\Mark Events.Inputs[Derived Column Input]"
+              name="OLE DB Source Output"
+              startId="Package\Compute Lifecycle 1\Src Events Before Cutoff.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\Compute Lifecycle 1.Paths[OLE DB Source Output2]"
+              endId="Package\Compute Lifecycle 1\Sort Header.Inputs[Sort Input]"
+              name="OLE DB Source Output"
+              startId="Package\Compute Lifecycle 1\Src Ticket Header.Outputs[OLE DB Source Output]" />
+            <path
+              refId="Package\Compute Lifecycle 1.Paths[Row Count Output 1]"
+              endId="Package\Compute Lifecycle 1\Merge Join 1.Inputs[Merge Join Left Input]"
+              name="Row Count Output 1"
+              startId="Package\Compute Lifecycle 1\Row Count.Outputs[Row Count Output 1]" />
+            <path
+              refId="Package\Compute Lifecycle 1.Paths[Sort Output]"
+              endId="Package\Compute Lifecycle 1\Merge Join.Inputs[Merge Join Right Input]"
+              name="Sort Output"
+              startId="Package\Compute Lifecycle 1\Sort Events.Outputs[Sort Output]" />
+            <path
+              refId="Package\Compute Lifecycle 1.Paths[Sort Output1]"
+              endId="Package\Compute Lifecycle 1\Merge Join.Inputs[Merge Join Left Input]"
+              name="Sort Output"
+              startId="Package\Compute Lifecycle 1\Sort Summary.Outputs[Sort Output]" />
+            <path
+              refId="Package\Compute Lifecycle 1.Paths[Sort Output2]"
+              endId="Package\Compute Lifecycle 1\Merge Join 1.Inputs[Merge Join Right Input]"
+              name="Sort Output"
+              startId="Package\Compute Lifecycle 1\Sort Header.Outputs[Sort Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="176,42.6666666666667"
+          Id="Package\Compute Lifecycle 1"
+          TopLeft="71.2499994970858,53.1578948119671" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Compute Lifecycle 1">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="132,42.6666666666667"
+          Id="Package\Compute Lifecycle 1\Merge Join"
+          TopLeft="172.499995023013,375.970415650875" />
+        <NodeLayout
+          Size="139.333333333334,42.6666666666667"
+          Id="Package\Compute Lifecycle 1\Mark Events"
+          TopLeft="89.0000000298024,143.333331724008" />
+        <NodeLayout
+          Size="141.333333333334,42.6666666666667"
+          Id="Package\Compute Lifecycle 1\Merge Join 1"
+          TopLeft="181.499994754791,525.501075419583" />
+        <NodeLayout
+          Size="177.333333333334,42.6666666666667"
+          Id="Package\Compute Lifecycle 1\Dest Lifecycle Stage"
+          TopLeft="175.659336318354,708.375443225488" />
+        <NodeLayout
+          Size="135.333333333334,42.6666666666667"
+          Id="Package\Compute Lifecycle 1\Sort Events"
+          TopLeft="373.999995112419,389.333327968915" />
+        <NodeLayout
+          Size="148,42.6666666666667"
+          Id="Package\Compute Lifecycle 1\Sort Summary"
+          TopLeft="146.090909207409,296.333328952392" />
+        <NodeLayout
+          Size="132,42.6666666666667"
+          Id="Package\Compute Lifecycle 1\Row Count"
+          TopLeft="182.499994724989,445.499986886978" />
+        <NodeLayout
+          Size="196.666666666667,42.6666666666667"
+          Id="Package\Compute Lifecycle 1\Src Events Before Cutoff"
+          TopLeft="60,60" />
+        <NodeLayout
+          Size="154.666666666667,42.6666666666667"
+          Id="Package\Compute Lifecycle 1\Src Events Raw"
+          TopLeft="494.999990612269,312.333329369624" />
+        <NodeLayout
+          Size="165.333333333334,42.6666666666667"
+          Id="Package\Compute Lifecycle 1\Src Ticket Header"
+          TopLeft="405.999989688397,504.166654864947" />
+        <NodeLayout
+          Size="137.333333333334,42.6666666666667"
+          Id="Package\Compute Lifecycle 1\Sort Header"
+          TopLeft="418.380941515878,571.785699801786" />
+        <NodeLayout
+          Size="212,42.6666666666667"
+          Id="Package\Compute Lifecycle 1\Compute Lifecycle Columns"
+          TopLeft="149.999997317791,618.452368137383" />
+        <NodeLayout
+          Size="178.666666666667,42.6666666666667"
+          Id="Package\Compute Lifecycle 1\Aggregate per Ticket"
+          TopLeft="98.0000006556511,215.33333047231" />
+        <EdgeLayout
+          Id="Package\Compute Lifecycle 1.Paths[Sort Output2]"
+          TopLeft="418.380941515878,593.11903313512">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-95.5476134277529,-46.2846243822028"
+              Start="0,0"
+              End="-88.0476134277529,-46.2846243822028">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-43.7738067138765,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-43.7738067138765,0"
+                    Point2="-47.7738067138765,0"
+                    Point3="-47.7738067138765,-4" />
+                  <mssgle:LineSegment
+                    End="-47.7738067138765,-42.2846243822028" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-47.7738067138765,-42.2846243822028"
+                    Point2="-47.7738067138765,-46.2846243822028"
+                    Point3="-51.7738067138765,-46.2846243822028" />
+                  <mssgle:LineSegment
+                    End="-88.0476134277529,-46.2846243822028" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-68.5873028076265,1,41.6269921875,9.4462890625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Compute Lifecycle 1.Paths[Sort Output1]"
+          TopLeft="220.090909207409,338.999995619059">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="18.4090858156037,36.970420031816"
+              Start="0,0"
+              End="18.4090858156037,29.470420031816">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.485210015908" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.485210015908"
+                    Point2="0,18.485210015908"
+                    Point3="4,18.485210015908" />
+                  <mssgle:LineSegment
+                    End="14.4090858156037,18.485210015908" />
+                  <mssgle:CubicBezierSegment
+                    Point1="14.4090858156037,18.485210015908"
+                    Point2="18.4090858156037,18.485210015908"
+                    Point3="18.4090858156037,22.485210015908" />
+                  <mssgle:LineSegment
+                    End="18.4090858156037,29.470420031816" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-11.6089531859482,23.485210015908,41.6269921875,9.4462890625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Compute Lifecycle 1.Paths[Sort Output]"
+          TopLeft="373.999995112419,410.666661302248">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-69.5000000894063,-13.3629123180403"
+              Start="0,0"
+              End="-62.0000000894063,-13.3629123180403">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-30.7500000447032,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-30.7500000447032,0"
+                    Point2="-34.7500000447032,0"
+                    Point3="-34.7500000447032,-4" />
+                  <mssgle:LineSegment
+                    End="-34.7500000447032,-9.36291231804034" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-34.7500000447032,-9.36291231804034"
+                    Point2="-34.7500000447032,-13.3629123180403"
+                    Point3="-38.7500000447032,-13.3629123180403" />
+                  <mssgle:LineSegment
+                    End="-62.0000000894063,-13.3629123180403" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-59.8451172322032,1,50.190234375,11.228515625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Compute Lifecycle 1.Paths[Row Count Output 1]"
+          TopLeft="250.333328073224,488.166653553645">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,37.3344218659383"
+              Start="0,0"
+              End="0,29.8344218659383">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,29.8344218659383" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-20.81349609375,10.1940664017191,41.6269921875,9.4462890625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Compute Lifecycle 1.Paths[OLE DB Source Output2]"
+          TopLeft="487.857132268804,546.833321531614">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,24.9523782701719"
+              Start="0,0"
+              End="0,17.4523782701719">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.4523782701719" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-20.81349609375,4.00304460383595,41.6269921875,9.4462890625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Compute Lifecycle 1.Paths[OLE DB Source Output1]"
+          TopLeft="158.500000014901,102.666666666667">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,40.6666650573413"
+              Start="0,0"
+              End="0,33.1666650573413">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,33.1666650573413" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-25.0951171875,10.9690747161706,50.190234375,11.228515625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Compute Lifecycle 1.Paths[OLE DB Source Output]"
+          TopLeft="572.333323945602,354.999996036291">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-130.666662166516,34.3333319326243"
+              Start="0,0"
+              End="-130.666662166516,26.8333319326243">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13.1666659663121" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,13.1666659663121"
+                    Point2="0,17.1666659663121"
+                    Point3="-4,17.1666659663121" />
+                  <mssgle:LineSegment
+                    End="-126.666662166516,17.1666659663121" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-126.666662166516,17.1666659663121"
+                    Point2="-130.666662166516,17.1666659663121"
+                    Point3="-130.666662166516,21.1666659663121" />
+                  <mssgle:LineSegment
+                    End="-130.666662166516,26.8333319326243" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-90.428448270758,22.1666659663121,50.190234375,11.228515625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Compute Lifecycle 1.Paths[Merge Join Output1]"
+          TopLeft="254.083329369625,568.16774208625">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,50.2846260511327"
+              Start="0,0"
+              End="0,42.7846260511327">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,42.7846260511327" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-29.61623046875,13.3923130255663,59.2324609375,16"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Compute Lifecycle 1.Paths[Merge Join Output]"
+          TopLeft="238.499995023013,418.637082317541">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="9.99999970197644,26.8629045694371"
+              Start="0,0"
+              End="9.99999970197644,19.3629045694371">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,9.43145228471857" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,9.43145228471857"
+                    Point2="0,13.4314522847186"
+                    Point3="4,13.4314522847186" />
+                  <mssgle:LineSegment
+                    End="5.99999970197644,13.4314522847186" />
+                  <mssgle:CubicBezierSegment
+                    Point1="5.99999970197644,13.4314522847186"
+                    Point2="9.99999970197644,13.4314522847186"
+                    Point3="9.99999970197644,17.4314522847186" />
+                  <mssgle:LineSegment
+                    End="9.99999970197644,19.3629045694371" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-15.8134962427618,18.4314522847186,41.6269921875,9.4462890625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Compute Lifecycle 1.Paths[Derived Column Output1]"
+          TopLeft="255.999997317791,661.119034804049">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="8.32600566722965,47.2564084214388"
+              Start="0,0"
+              End="8.32600566722965,39.7564084214388">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19.6282042107194" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,19.6282042107194"
+                    Point2="0,23.6282042107194"
+                    Point3="4,23.6282042107194" />
+                  <mssgle:LineSegment
+                    End="4.32600566722965,23.6282042107194" />
+                  <mssgle:CubicBezierSegment
+                    Point1="4.32600566722965,23.6282042107194"
+                    Point2="8.32600566722965,23.6282042107194"
+                    Point3="8.32600566722965,27.6282042107194" />
+                  <mssgle:LineSegment
+                    End="8.32600566722965,39.7564084214388" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-16.6504932601352,28.6282042107194,41.6269921875,9.4462890625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Compute Lifecycle 1.Paths[Derived Column Output]"
+          TopLeft="158.666666696469,185.999998390675">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="28.6666672925155,29.3333320816358"
+              Start="0,0"
+              End="28.6666672925155,21.8333320816358">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,10.6666660408179" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,10.6666660408179"
+                    Point2="0,14.6666660408179"
+                    Point3="4,14.6666660408179" />
+                  <mssgle:LineSegment
+                    End="24.6666672925155,14.6666660408179" />
+                  <mssgle:CubicBezierSegment
+                    Point1="24.6666672925155,14.6666660408179"
+                    Point2="28.6666672925155,14.6666660408179"
+                    Point3="28.6666672925155,18.6666660408179" />
+                  <mssgle:LineSegment
+                    End="28.6666672925155,21.8333320816358" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-10.7617835412423,19.6666660408179,50.190234375,11.228515625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Compute Lifecycle 1.Paths[Aggregate Output 1]"
+          TopLeft="187.333333988984,257.999997138977">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="32.7575752184248,38.3333318134153"
+              Start="0,0"
+              End="32.7575752184248,30.8333318134153">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.1666659067077" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,15.1666659067077"
+                    Point2="0,19.1666659067077"
+                    Point3="4,19.1666659067077" />
+                  <mssgle:LineSegment
+                    End="28.7575752184248,19.1666659067077" />
+                  <mssgle:CubicBezierSegment
+                    Point1="28.7575752184248,19.1666659067077"
+                    Point2="32.7575752184248,19.1666659067077"
+                    Point3="32.7575752184248,23.1666659067077" />
+                  <mssgle:LineSegment
+                    End="32.7575752184248,30.8333318134153" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-4.4347084845376,24.1666659067077,41.6269921875,9.4462890625"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Compute Lifecycle 1\Src Events Before Cutoff">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Compute Lifecycle 1\Src Events Raw">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
